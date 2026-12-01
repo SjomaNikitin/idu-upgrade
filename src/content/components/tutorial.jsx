@@ -22,8 +22,8 @@ function storageRemove(key) {
 	try { localStorage.removeItem(key); } catch {}
 }
 
-// Parents get a different IDU home page, so the tour doesn't fit there.
-// IDU writes idu.current_user = {"roles":["parent"]} into an inline script in
+// Parent accounts: their home page is also at "/". Used to build the parents'
+// widget grid (28-extracter.js). IDU writes idu.current_user = {"roles":["parent"]} into an inline script in
 // <head>; the account link (/parents/<id>) is a second signal.
 export function isParentAccount() {
 	if (document.documentElement.dataset.iduRole === "parent") return true;
@@ -36,7 +36,7 @@ export function isParentAccount() {
 }
 
 function isDashboard() {
-	return Boolean(document.querySelector(".widgets-grid .widget")) && !isParentAccount();
+	return Boolean(document.querySelector(".widgets-grid .widget"));
 }
 
 function menuPanel() {

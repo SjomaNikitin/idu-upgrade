@@ -447,7 +447,7 @@
     return false;
   }
   function isDashboard() {
-    return Boolean(document.querySelector(".widgets-grid .widget")) && !isParentAccount();
+    return Boolean(document.querySelector(".widgets-grid .widget"));
   }
   function menuPanel() {
     return document.querySelector("#idu-header-root .header-menu-panel");
@@ -1111,7 +1111,7 @@
   }
   function Settings({ open, setOpen, semesterScope }) {
     let svgSize = 36;
-    return /* @__PURE__ */ k("div", { className: `settings-container ${open ? "open" : ""}` }, /* @__PURE__ */ k("div", { className: "settings-content" }, /* @__PURE__ */ k("section", { className: "settings-section" }, /* @__PURE__ */ k("h2", null, "Motyw"), /* @__PURE__ */ k(SettingsDots, null)), /* @__PURE__ */ k(SnowfallSetting, null), /* @__PURE__ */ k(ScheduleYearForm, null), semesterScope ? /* @__PURE__ */ k(SemesterScopeForm, { semesterScope }) : null, !isParentAccount() && /* @__PURE__ */ k("section", { className: "settings-section" }, /* @__PURE__ */ k(
+    return /* @__PURE__ */ k("div", { className: `settings-container ${open ? "open" : ""}` }, /* @__PURE__ */ k("div", { className: "settings-content" }, /* @__PURE__ */ k("section", { className: "settings-section" }, /* @__PURE__ */ k("h2", null, "Motyw"), /* @__PURE__ */ k(SettingsDots, null)), /* @__PURE__ */ k(SnowfallSetting, null), /* @__PURE__ */ k(ScheduleYearForm, null), semesterScope ? /* @__PURE__ */ k(SemesterScopeForm, { semesterScope }) : null, /* @__PURE__ */ k("section", { className: "settings-section" }, /* @__PURE__ */ k(
       "button",
       {
         type: "button",

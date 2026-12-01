@@ -770,7 +770,7 @@ function extractAttendancePageData(doc = document) {
 // unique-id numbers differ, so every module is found by its <h3> title.
 // ---------------------------------------------------------------------------
 
-function findModuleByTitle(title, root = document) {
+function findParentModule(title, root = document) {
 	const wanted = cleanText(title).toLocaleLowerCase('pl-PL');
 	for (const h3 of root.querySelectorAll('.module > h3')) {
 		const text = cleanText(Array.from(h3.childNodes)
@@ -837,7 +837,7 @@ function isParentHomePage() {
 }
 
 function extractParentHomeData() {
-	const children = extractChildren(findModuleByTitle('Dzieci'));
+	const children = extractChildren(findParentModule('Dzieci'));
 	// Full names (for custom profile photos) are only on the lesson plan.
 	for (const child of children) {
 		const fullName = document.querySelector(`.schedule .lesson-cell div > a[href="${child.url}"]`);
@@ -846,28 +846,28 @@ function extractParentHomeData() {
 	const firstChild = children[0] || {};
 	const studentName = (el) => cleanText(el.querySelector(':scope > span:last-child a[href^="/students/"]')?.textContent);
 
-	const gradesModule = findModuleByTitle('Oceny');
+	const gradesModule = findParentModule('Oceny');
 	const grades = extractGrades(gradesModule).map((grade, index) => ({
 		...grade,
 		student: studentName(gradesModule.querySelectorAll('.profile-event.mark')[index]),
 		seeMoreUrl: grade.seeMoreUrl || firstChild.gradesUrl || '',
 	}));
 
-	const attendanceModule = findModuleByTitle('Obecności');
+	const attendanceModule = findParentModule('Obecności');
 	const attendance = extractAttendance(attendanceModule).map((item) => ({
 		...item,
 		seeMoreUrl: item.seeMoreUrl || firstChild.presencesUrl || '',
 	}));
 
-	const scheduleModule = findModuleByTitle('Aktualny plan');
-	const calendar = extractCalendarEvents(findModuleByTitle('Najbliższe wydarzenia'));
-	const justifyModule = findModuleByTitle('Ostatnie wysłane prośby');
+	const scheduleModule = findParentModule('Aktualny plan');
+	const calendar = extractCalendarEvents(findParentModule('Najbliższe wydarzenia'));
+	const justifyModule = findParentModule('Ostatnie wysłane prośby');
 
 	return {
 		isParent: true,
 		messagesUrl: extractMessagesUrl(),
-		reviewsUrl: findModuleByTitle('Ostatnie recenzje')?.querySelector('.see-more a')?.getAttribute('href') || '',
-		news: extractNews(findModuleByTitle('Aktualności')),
+		reviewsUrl: findParentModule('Ostatnie recenzje')?.querySelector('.see-more a')?.getAttribute('href') || '',
+		news: extractNews(findParentModule('Aktualności')),
 		grades,
 		attendance,
 		schedule: getScheduleLessons(scheduleModule?.querySelector('.schedule') || document.querySelector('.schedule')),

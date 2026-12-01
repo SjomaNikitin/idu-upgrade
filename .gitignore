@@ -107,7 +107,7 @@ out
 # Nuxt.js build / generate output
 
 .nuxt
-dist
+# dist/ is committed on purpose: it holds the published content.js and styles.css
 build/
 
 # Gatsby files
